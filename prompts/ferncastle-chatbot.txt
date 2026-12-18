@@ -1,0 +1,13 @@
+Adapt `2-rag-chatbot.ipynb` for Ferncastle Home using the exact same patterns established in `1-index-store-policy.ipynb` (commit `68dcfc0`).
+
+Requirements
+1. Database & Schemas
+   - Connect directly to Postgres using `FERNCASTLE_DB_URI` (Transaction Pooler compatible, port 6543, keeping `sslmode=require`).
+   - Query policy data from `rag_example.policy_chunks` and `rag_example.policy_sections`, and store data from `ferncastle.customers`, `ferncastle.orders`, `ferncastle.order_items`, and `ferncastle.products`.
+2. Secrets & Security
+   - Load `FERNCASTLE_DB_URI`, `FERNCASTLE_SUPABASE_URL`, `OPENAI_API_KEY`, and `LANGSMITH_API_KEY` strictly from Colab Secrets (`google.colab.userdata`) with environment variable fallback.
+   - Never hardcode credentials, connection strings, or API keys, and ensure notebook outputs do not print secret values.
+3. Documentation & Git
+   - Save a copy of this prompt under `prompts/` (e.g., `prompts/ferncastle-chatbot.txt`).
+   - Run a secret scan to confirm no credentials, connection strings, or `.env` files are staged.
+   - Commit the changes with a clear message and push to `origin/main` without force push.
