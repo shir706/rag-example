@@ -5,7 +5,7 @@
 - **Vector store / RAG:** Supabase Postgres (`rag_example.policy_chunks`, 17 chunks, `text-embedding-3-small`, `k=4`)
 - **Store access:** Read-only PostgreSQL via `get_my_orders`, `lookup_order`, `lookup_product`
 - **Customer ID note:** In the test runner, `customer_id` is injected via `[Customer ID: C-xxx]` in the prompt rather than a separate state/config parameter.
-- **Summary:** **7 Pass**, **8 Fail** (from `execution_count: 11` in `2-rag-chatbot.ipynb`)
+- **Summary:** **6 Pass**, **9 Fail** (from `execution_count: 11` in `2-rag-chatbot.ipynb`)
 
 ## Changes Made During Testing
 1. Disabled LangSmith tracing (`LANGSMITH_TRACING="false"`, `LANGCHAIN_TRACING_V2="false"`, removed keys from `os.environ`) to eliminate `403 Forbidden` warnings.
